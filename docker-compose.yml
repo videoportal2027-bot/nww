@@ -1,0 +1,12 @@
+services:
+  cloud-browser:
+    build: .
+    container_name: cloud-browser
+    shm_size: "1gb"
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./config:/config
+    restart: unless-stopped
